@@ -1,0 +1,266 @@
+[gd_scene format=3 uid="uid://b3jmxdlqdra02"]
+
+[ext_resource type="PackedScene" uid="uid://dl70bgup663o1" path="res://window.tscn" id="1_ig7tw"]
+[ext_resource type="FontFile" uid="uid://dpxve5fw5etvt" path="res://fusion-pixel-10px-monospaced-zh_hans.otf" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://ctn8qqdg6b7qh" path="res://impact.tscn" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://6t1vknk8kebm" path="res://copy.gd" id="3_lquwl"]
+[ext_resource type="Script" uid="uid://i2uohqbhcg7u" path="res://confirm.gd" id="4_1bvp3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0xm2m"]
+bg_color = Color(0.4, 0.4, 0.4, 1)
+border_width_bottom = 1
+border_color = Color(0.1764706, 0.1764706, 0.1764706, 1)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_0xm2m"]
+viewport_path = NodePath("CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/CenterContainer/TextureRect/ImpactViewport")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.3764706, 0.3764706, 0.3764706, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.6, 0.6, 0.6, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1bvp3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lquwl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 10.0
+border_width_bottom = 5
+border_color = Color(0.3143161, 0.31431615, 0.31431586, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_272bh"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.42352942, 0.42352942, 0.42352942, 1)
+border_color = Color(0.3137255, 0.3137255, 0.3137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mycd"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 10.0
+bg_color = Color(0.42365032, 0.42365074, 0.42365053, 1)
+border_width_bottom = 5
+border_color = Color(0.3143161, 0.31431615, 0.31431586, 1)
+
+[node name="Main" type="Control" unique_id=1793545224]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2110534992]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0627451, 0.0627451, 0.0627451, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1983717525]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainWindow" parent="CenterContainer" unique_id=193958589 instance=ExtResource("1_ig7tw")]
+custom_minimum_size = Vector2(700, 450)
+layout_mode = 2
+
+[node name="Title" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/TitleBar/MarginContainer" parent_id_path=PackedInt32Array(193958589, 1420869454) index="0" unique_id=969353538]
+text = "“红色电音 极地大冲击”生成器"
+
+[node name="MenuBar" type="VBoxContainer" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(193958589, 1935917444) index="1" unique_id=1649852693]
+layout_mode = 2
+
+[node name="Separator" type="Panel" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/MenuBar" unique_id=1229082814]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0xm2m")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/MenuBar" unique_id=809795879]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_right = 5
+
+[node name="Menu" type="HBoxContainer" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/MenuBar/MarginContainer" unique_id=2142600936]
+layout_mode = 2
+
+[node name="Load" type="Button" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/MenuBar/MarginContainer/Menu" unique_id=1235947644]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_0xm2m")
+text = "加载"
+flat = true
+
+[node name="Copy" type="Button" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/MenuBar/MarginContainer/Menu" unique_id=656946393]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_0xm2m")
+text = "复制"
+flat = true
+script = ExtResource("3_lquwl")
+
+[node name="Separator2" type="Panel" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/MenuBar" unique_id=219823254]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0xm2m")
+
+[node name="CenterContainer" type="CenterContainer" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content" parent_id_path=PackedInt32Array(193958589, 1960726217) index="0" unique_id=1583520759]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/CenterContainer" unique_id=820975688]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+texture = SubResource("ViewportTexture_0xm2m")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ImpactViewport" type="SubViewport" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/CenterContainer/TextureRect" unique_id=525000663]
+unique_name_in_owner = true
+size = Vector2i(2048, 2048)
+
+[node name="Impact" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/CenterContainer/TextureRect/ImpactViewport" unique_id=866160245 instance=ExtResource("3_h2yge")]
+unique_name_in_owner = true
+
+[node name="LoadDialog" type="Control" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content" parent_id_path=PackedInt32Array(193958589, 1960726217) index="1" unique_id=369688959]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/LoadDialog" unique_id=1413557394]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.39215687)
+
+[node name="CenterContainer" type="CenterContainer" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/LoadDialog" unique_id=1325842518]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LoadWindow" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/LoadDialog/CenterContainer" unique_id=37695731 instance=ExtResource("1_ig7tw")]
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 2
+
+[node name="Title" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/LoadDialog/CenterContainer/LoadWindow/MarginContainer/VBoxContainer/TitleBar/MarginContainer" parent_id_path=PackedInt32Array(37695731, 1420869454) index="0" unique_id=969353538]
+text = "加载"
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/LoadDialog/CenterContainer/LoadWindow/MarginContainer/VBoxContainer/Content" parent_id_path=PackedInt32Array(37695731, 1960726217) index="0" unique_id=1308778636]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/LoadDialog/CenterContainer/LoadWindow/MarginContainer/VBoxContainer/Content/MarginContainer" unique_id=881650564]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/LoadDialog/CenterContainer/LoadWindow/MarginContainer/VBoxContainer/Content/MarginContainer/VBoxContainer" unique_id=1682547507]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_0xm2m")
+text = "输入网易云歌曲ID或歌曲分享连接"
+
+[node name="InputLineEdit" type="LineEdit" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/LoadDialog/CenterContainer/LoadWindow/MarginContainer/VBoxContainer/Content/MarginContainer/VBoxContainer" unique_id=1874594984]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_0xm2m")
+theme_override_styles/normal = SubResource("StyleBoxFlat_h2yge")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_1bvp3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_lquwl")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/LoadDialog/CenterContainer/LoadWindow/MarginContainer/VBoxContainer/Content/MarginContainer/VBoxContainer" unique_id=850501402]
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="Separator" type="Panel" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/LoadDialog/CenterContainer/LoadWindow/MarginContainer/VBoxContainer/Content/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1881569446]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0xm2m")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/LoadDialog/CenterContainer/LoadWindow/MarginContainer/VBoxContainer/Content/MarginContainer/VBoxContainer/VBoxContainer" unique_id=58584040]
+layout_mode = 2
+alignment = 2
+
+[node name="Cancel" type="Button" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/LoadDialog/CenterContainer/LoadWindow/MarginContainer/VBoxContainer/Content/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=860685326]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_fonts/font = ExtResource("2_0xm2m")
+theme_override_styles/normal = SubResource("StyleBoxFlat_1bvp3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_272bh")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7mycd")
+text = "取消"
+
+[node name="Confirm" type="Button" parent="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/LoadDialog/CenterContainer/LoadWindow/MarginContainer/VBoxContainer/Content/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=194824041]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_fonts/font = ExtResource("2_0xm2m")
+theme_override_styles/normal = SubResource("StyleBoxFlat_1bvp3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_272bh")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7mycd")
+text = "确定"
+script = ExtResource("4_1bvp3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1828369181]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=313496114]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5449743, 0.54497427, 0.54497427, 1)
+theme_override_fonts/font = ExtResource("2_0xm2m")
+text = "本项目使用AI辅助"
+
+[connection signal="pressed" from="CenterContainer/MainWindow/MarginContainer/VBoxContainer/MenuBar/MarginContainer/Menu/Load" to="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/LoadDialog" method="show"]
+[connection signal="pressed" from="CenterContainer/MainWindow/MarginContainer/VBoxContainer/MenuBar/MarginContainer/Menu/Copy" to="CenterContainer/MainWindow/MarginContainer/VBoxContainer/MenuBar/MarginContainer/Menu/Copy" method="_on_pressed"]
+[connection signal="pressed" from="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/LoadDialog/CenterContainer/LoadWindow/MarginContainer/VBoxContainer/Content/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/Cancel" to="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/LoadDialog" method="hide"]
+[connection signal="pressed" from="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/LoadDialog/CenterContainer/LoadWindow/MarginContainer/VBoxContainer/Content/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/Confirm" to="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/LoadDialog" method="hide"]
+[connection signal="pressed" from="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/LoadDialog/CenterContainer/LoadWindow/MarginContainer/VBoxContainer/Content/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/Confirm" to="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/LoadDialog/CenterContainer/LoadWindow/MarginContainer/VBoxContainer/Content/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/Confirm" method="_on_pressed"]
+
+[editable path="CenterContainer/MainWindow"]
+[editable path="CenterContainer/MainWindow/MarginContainer/VBoxContainer/Content/LoadDialog/CenterContainer/LoadWindow"]
